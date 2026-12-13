@@ -1,62 +1,33 @@
 # Rack Visualization
 
-Interactive **server rack** and **data center floor** visualization components built with React + TypeScript.
+This repository contains reusable React/TypeScript views for a 42U server rack and a data-centre floor. `src/App.tsx` combines them in a Buddy Computer Forge-style dashboard. The worker, capability, rack, and workload values in the checked-in components are sample data, not live hardware telemetry.
 
-## Components
+## Main files
 
-| File | Description |
-|------|-------------|
-| `src/components/rack-app.tsx` | Single 42U rack with devices, status indicators, and detail panel |
-| `src/components/data-center-app.tsx` | Multi-rack data center floor view with rows, utilization, and health |
-| `rack-preview.html` | Standalone static demo (open directly in a browser) |
+- `src/components/rack-app.tsx` — single-rack view.
+- `src/components/data-center-app.tsx` — multi-rack floor view.
+- `src/App.tsx` — current dashboard composition.
 
-## Quick start (static preview)
+The README previously referred to `rack-preview.html`; that file is not in the current repository tree. The checked-in application is a Vite project.
 
-```bash
-open rack-preview.html   # macOS
-```
+## Run locally
 
-## React / Vite setup
+The package manifest provides these scripts:
 
-```bash
-npm create vite@latest rack-viz -- --template react-ts
-cd rack-viz
+```sh
 npm install
-
-# Copy the two .tsx files into src/components/
-# Then use them in App.tsx (see example below)
-
 npm run dev
+npm run build
+npm test
+npm run preview
 ```
 
-### Example `App.tsx`
+`npm test` runs Vitest with `--passWithNoTests`, so a successful command may still mean no tests were discovered. No test or build result is claimed here.
 
-```tsx
-import { RackApp } from "./components/rack-app";
-import { DataCenterApp } from "./components/data-center-app";
+## Naming and licensing notes
 
-export default function App() {
-  return (
-    <div style={{ padding: 32, background: "#020617", minHeight: "100vh" }}>
-      <RackApp />
-      <div style={{ marginTop: 64 }}>
-        <DataCenterApp />
-      </div>
-    </div>
-  );
-}
-```
+The repository name is `rack-visualization`, while `package.json` and `index.html` use `buddy-computer-forge` branding. Confirm the intended identity before renaming either. The previous README stated MIT, but no `LICENSE` file appears in the inspected repository tree; the license remains for the owner to confirm.
 
-## Features
+## Status boundary
 
-- Realistic 42U rack chassis with side rails
-- Color-coded device types (server, switch, storage, GPU, UPS, PDU, KVM…)
-- Health / status indicators
-- Click-to-select detail panels
-- Data center floor layout with rows and cold aisles
-- Utilization bars, power totals, and alert counts
-- Fully typed TypeScript, zero external UI dependencies
-
-## License
-
-MIT
+The repository contains visualization components and sample values. No live machine-discovery integration, production deployment, or operational inventory is established by the source reviewed for this README.
